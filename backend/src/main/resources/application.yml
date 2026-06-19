@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: posttrade-analytics
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/posttrade}
+    username: ${SPRING_DATASOURCE_USERNAME:posttrade}
+    password: ${SPRING_DATASOURCE_PASSWORD:posttrade}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: ${SPRING_REDIS_HOST:localhost}
+      port: ${SPRING_REDIS_PORT:6379}
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    username: ${SPRING_RABBITMQ_USERNAME:guest}
+    password: ${SPRING_RABBITMQ_PASSWORD:guest}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+posttrade:
+  cache:
+    ttl-minutes: 5
+  reports:
+    output-dir: ${REPORTS_OUTPUT_DIR:/tmp/reports}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
